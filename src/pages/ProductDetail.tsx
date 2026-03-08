@@ -6,13 +6,18 @@ import ProductCard from "@/components/ProductCard";
 import { products } from "@/data/products";
 import { useCart } from "@/contexts/CartContext";
 import { Star, Minus, Plus, ArrowLeft } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const product = products.find((p) => p.id === id);
   const { addItem } = useCart();
   const [qty, setQty] = useState(1);
+
+  useEffect(() => {
+    setQty(1);
+    window.scrollTo(0, 0);
+  }, [id]);
 
   if (!product) {
     return (
