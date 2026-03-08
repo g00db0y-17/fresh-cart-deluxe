@@ -74,7 +74,7 @@ const Cart = () => {
                   Add ${(50 - totalPrice).toFixed(2)} more for free delivery!
                 </p>
               )}
-              <button className="btn-primary w-full mt-5">Proceed to Checkout</button>
+              <Link to="/checkout" className="btn-primary w-full mt-5 text-center block">Proceed to Checkout</Link>
             </div>
           </div>
         )}
